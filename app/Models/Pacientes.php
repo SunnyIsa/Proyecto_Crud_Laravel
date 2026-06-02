@@ -11,4 +11,8 @@ class Pacientes extends Model
         'apellido',
         'diagnostico',
     ];
+    public function hospitalizaciones()
+    {
+        return $this->hasMany(Hospitalizaciones::class, 'paciente_id');
+    }
 }

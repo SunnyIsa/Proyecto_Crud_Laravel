@@ -13,10 +13,16 @@ return new class extends Migration
     {
         Schema::create('hospitalizaciones', function (Blueprint $table) {
             $table->id();
-            $table->integer('paciente_id');
+
+            $table->foreignId('paciente_id')
+                ->constrained('pacientes');
+
             $table->date('fecha_ingreso');
             $table->date('fecha_alta')->nullable();
-            $table->integer('sala_id');
+
+            $table->foreignId('sala_id')
+                ->constrained('salas');
+
             $table->timestamps();
         });
     }

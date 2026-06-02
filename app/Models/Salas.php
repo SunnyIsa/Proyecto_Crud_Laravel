@@ -10,4 +10,8 @@ class Salas extends Model
         'nombre',
         'capacidad',
     ];
+    public function hospitalizaciones()
+    {
+        return $this->hasMany(Hospitalizaciones::class, 'sala_id');
+    }
 }

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Hospitalizaciones;
 use Illuminate\Http\Request;
+use App\Models\Pacientes;
+use App\Models\Salas;
 
 class HospitalizacionesController extends Controller
 {
@@ -12,7 +14,9 @@ class HospitalizacionesController extends Controller
      */
     public function index()
     {
-        $hospitalizaciones=Hospitalizaciones::latest()->paginate(10);
+        $hospitalizaciones = Hospitalizaciones::with(['paciente','sala'])
+        ->latest()
+        ->paginate(10);
         return view('hospitalizaciones.index',compact('hospitalizaciones'));
     }
 
@@ -21,7 +25,10 @@ class HospitalizacionesController extends Controller
      */
     public function create()
     {
-        return view('hospitalizaciones.create');
+        $pacientes = Pacientes::all();
+        $salas = Salas::all();
+
+        return view('hospitalizaciones.create', compact('pacientes', 'salas'));
     }
 
     /**
@@ -30,10 +37,10 @@ class HospitalizacionesController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'paciente_id'=>'required|integer',
+            'paciente_id' => 'required|exists:pacientes,id',
             'fecha_ingreso'=>'required|date',
-            'fecha_alta'=>'required|date',
-            'sala_id'=>'required|integer',
+            'fecha_alta' => 'nullable|date',
+            'sala_id' => 'required|exists:salas,id',
         ]);
         Hospitalizaciones::create($request->all());
         return redirect()->route('hospitalizaciones.index');
@@ -52,7 +59,10 @@ class HospitalizacionesController extends Controller
      */
     public function edit(Hospitalizaciones $hospitalizacion)
     {
-        return view('hospitalizaciones.edit',compact('hospitalizacion'));
+        $pacientes = Pacientes::all();
+        $salas = Salas::all();
+
+        return view('hospitalizaciones.edit', compact('hospitalizacion', 'pacientes', 'salas'));
     }
 
     /**
@@ -61,10 +71,10 @@ class HospitalizacionesController extends Controller
     public function update(Request $request, Hospitalizaciones $hospitalizacion)
     {
         $request->validate([
-            'paciente_id'=>'required|integer',
+            'paciente_id' => 'required|exists:pacientes,id',
             'fecha_ingreso'=>'required|date',
-            'fecha_alta'=>'required|date',
-            'sala_id'=>'required|integer',
+            'fecha_alta' => 'nullable|date',
+            'sala_id' => 'required|exists:salas,id',
         ]);
         $hospitalizacion->update($request->all());
         return redirect()->route('hospitalizaciones.index');

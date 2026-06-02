@@ -12,4 +12,13 @@ class Hospitalizaciones extends Model
         'fecha_alta',
         'sala_id',
     ];
+    public function paciente()
+    {
+        return $this->belongsTo(Pacientes::class, 'paciente_id');
+    }
+
+    public function sala()
+    {
+        return $this->belongsTo(Salas::class, 'sala_id');
+    }
 }

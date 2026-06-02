@@ -37,20 +37,29 @@
     <table class="table table-striped">
         <thead>
             <th>ID</th>
-            <th>PACIENTE_ID</th>
+            <th>PACIENTE</th>
             <th>FECHA DE INGRESO</th>
             <th>FECHA DE ALTA</th>
-            <th>SALA_ID</th>
+            <th>SALA</th>
             <th>ACCIONES</th>
         </thead>
         <tbody>
             @foreach($hospitalizaciones as $hospitalizacion)
             <tr>
                 <td>{{ $hospitalizacion->id }}</td>
-                <td>{{ $hospitalizacion->paciente_id }}</td>
+                <td>
+                    {{ $hospitalizacion->paciente->nombre ?? 'Sin paciente' }}
+                    {{ $hospitalizacion->paciente->apellido ?? '' }}
+                </td>
+
+                <td>
+                    {{ $hospitalizacion->sala->nombre ?? 'Sin sala' }}
+                </td>
                 <td>{{ $hospitalizacion->fecha_ingreso }}</td>
-                <td>{{ $hospitalizacion->fecha_alta }}</td>
-                <td>{{ $hospitalizacion->sala_id }}</td>
+                <td>
+                    {{ $hospitalizacion->fecha_alta ?? 'Aún hospitalizado' }}
+                </td>
+
                 <td>
                     <a class="btn btn-outline-primary" href="{{ route('hospitalizaciones.edit', $hospitalizacion) }}">Editar</a>
                     <form action="{{ route('hospitalizaciones.destroy', $hospitalizacion) }}" method="POST" style="display">
